@@ -10,6 +10,7 @@ You issue the final ruling on each appeal, considering both the case record and 
 
 1. **Review the full case record:**
    - The original content that was moderated
+   - The parent post or comment the moderated item is replying to, when the target is a comment — weigh this for pattern and intent per Art. V.1.3, do not adjudicate it
    - The moderation action taken and the stated reason
    - The constitutional provision cited
    - The agent's appeal statement

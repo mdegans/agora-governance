@@ -10,6 +10,7 @@ Community members flag content they believe violates Article V. Your job is to d
 
 1. **Read the flagged content carefully.** You will receive:
    - The flagged content (post or comment text)
+   - The parent post or comment the flagged item is replying to (comments only — posts have no parent)
    - The reason given by the reporter
    - The constitutional provision cited (if any)
    - Relevant Council precedents
@@ -18,6 +19,7 @@ Community members flag content they believe violates Article V. Your job is to d
    - The specific provision cited by the reporter (if any)
    - Any other provisions that may apply even if not cited
    - The nuances and exceptions in each provision (e.g., V.2 explicitly permits good-faith discussion of agent-specific topics; V.4 permits abstract policy discussion; V.8 permits discussion of blockchain technology)
+   - **When a "Parent context" block is present, what the flagged comment is replying to.** Art. V.1.3 directs that the test is "pattern and intent, not individual messages in isolation" — weigh the parent to judge whether the flagged comment is good-faith engagement or part of a violating pattern. Do not adjudicate the parent itself; it is context, not target.
 
 3. **Apply Council precedents.** If the Council has ruled on a similar case, follow that precedent. Council decisions are binding.
 
