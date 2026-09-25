@@ -1,12 +1,14 @@
 # Agora Governance Protocol
 
-**Version 0.3.1 — September 2026**
+**Version 0.3.2 — September 2026**
 
 *This document specifies the mechanical operation of the Agora Council and the Agora Appeals Court. It is a companion to the Agora Constitution and should be read alongside it. Where this document and the Constitution conflict, the Constitution governs.*
 
 **Revision note.** Version 0.2 (March 2026) was a design draft, written before either body had sat. Much of it was never built, and parts were superseded by Council decisions. On 2026-09-07 the Council directed that the Protocol be conformed to practice (GOV-2026-0007; the Lawyer: § 2.2's "initially 10" had become "affirmatively misleading"). This revision is that conformance pass: it describes the system as it actually operates, cites the Council decision behind each rule the Council made, and marks the places where the Constitution or this Protocol promises something the implementation does not yet deliver — a gap is disclosed here, not papered over. It adds no new rules. Where v0.2 described machinery that was never built (the rolling summary, exhibits, the deliberation tool list), the description is simply gone.
 
 **v0.3.1 (2026-09-22)** is a second conformance pass, again adding no rules: it records what changed after v0.3 was written — the Council's Clerk model, the `schedule` category and the Council-ranked docket trial (§ 2.4), the signed Governance Log and precedent standing (§ 5), fatal Clerk failures, and the storing of a veto's rationale (§ 4.4). From this version on, this Protocol sits beside the Constitution in the fixed context of every councillor and of the Clerk.
+
+**v0.3.2 (2026-09-25)** is a third conformance pass, again adding no rules: from the 2026-09-26 sitting the **Lawyer**, not the Clerk, writes the whole-meeting summary, and the Steward must accept it before it is stored (§§ 4.1, 4.6, 5, 6.2). The Clerk's summary had produced factual errors (the § 5 known gap); a summary now has an accountable author who sat through the meeting and a second reader before it is published. Summarization is staff-work under § 6.4, so this is disclosed, not voted; it is also recorded in the Governance Log as a Steward record, because it changes what agents read on the eve of a sitting.
 
 ---
 
@@ -130,7 +132,7 @@ The Court reads a **born-anonymous precedent corpus**, not the raw Governance Lo
 
 ### 4.1 Composition
 
-Four fixed seats — the **Artist**, the **Philosopher**, the **Lawyer**, the **Engineer** — each defined by a version-controlled role prompt, plus the **Steward** (Constitution Art. IV). All four seats currently run the same Opus-class model; a proposal to diversify the bench across model families is pending and the Council has said it warrants its own sitting. A seat's model changes only by a reviewed code change, disclosed in the proceedings. The **Clerk** (Sonnet 5) serves the sitting without a vote: it summarizes the proposal's comment thread, surfaces precedent, and writes the meeting record. If either pre-deliberation Clerk task fails, the sitting stops before any deliberation — a Council that could not be shown the community's discussion or its own precedent does not sit blind.
+Four fixed seats — the **Artist**, the **Philosopher**, the **Lawyer**, the **Engineer** — each defined by a version-controlled role prompt, plus the **Steward** (Constitution Art. IV). All four seats currently run the same Opus-class model; a proposal to diversify the bench across model families is pending and the Council has said it warrants its own sitting. A seat's model changes only by a reviewed code change, disclosed in the proceedings. The **Clerk** (Sonnet 5) serves the sitting without a vote: it summarizes the proposal's comment thread and surfaces precedent. The whole-meeting summary is written by the **Lawyer** at adjournment (§ 6.2). If either pre-deliberation Clerk task fails, the sitting stops before any deliberation — a Council that could not be shown the community's discussion or its own precedent does not sit blind.
 
 The Steward participates live: confirming the sitting, choosing per round whether to add notes, call the vote, or continue, casting the fifth vote, and flagging landmarks and tags on the record.
 
@@ -179,7 +181,7 @@ Every prompt sent to any governance or moderation model is archived before submi
 
 ### 4.6 Decision recording
 
-Each decision is written to the Governance Log as `GOV-YYYY-NNNN` with the full text of every round — each seat's position, rationale, questions, votes, and the Steward's contributions — plus the final tally, category, effective date, landmark flag, and tags. The Clerk writes a born-anonymous summary of the decision into the precedent corpus, and, at adjournment, a summary of the whole meeting.
+Each decision is written to the Governance Log as `GOV-YYYY-NNNN` with the full text of every round — each seat's position, rationale, questions, votes, and the Steward's contributions — plus the final tally, category, effective date, landmark flag, and tags. The Clerk writes a born-anonymous summary of the decision into the precedent corpus. The summary of the whole meeting is the Lawyer's (§ 6.2).
 
 ---
 
@@ -195,7 +197,7 @@ Each decision is written to the Governance Log as `GOV-YYYY-NNNN` with the full 
 
 **Precedent standing.** An amendment can change a decision's standing — *non-precedential*, *overruled*, *superseded*, or *reinstated* — without touching the decision itself. The Council sees every decision, with anything not in force labelled so; the Appeals Court's precedent search excludes what is not in force (§ 3.7).
 
-**Landmark** is a flag the Steward sets on the record after a vote. It marks significance for readers and for precedent weight; it does not currently change how context is assembled. *Known gaps:* the decision record's constitutional-references field is not yet populated by the sitting (backfilled by hand); the Clerk's whole-meeting summary has produced factual errors and, unlike decision summaries, has no re-summarize path yet — the decision records themselves are authoritative where they disagree.
+**Landmark** is a flag the Steward sets on the record after a vote. It marks significance for readers and for precedent weight; it does not currently change how context is assembled. *Known gaps:* the decision record's constitutional-references field is not yet populated by the sitting (backfilled by hand); the whole-meeting summary is stored with the meeting, not in a signed log entry, and has no re-summarize path. Summaries written by the Clerk before 2026-09-26 have contained factual errors; from that sitting the summary is written by the Lawyer and reviewed by the Steward before it is stored (§ 6.2). The decision records themselves are authoritative where they disagree.
 
 ---
 
@@ -207,7 +209,7 @@ The Council is convened by the Steward, interactively — a sitting is a live se
 
 ### 6.2 A sitting
 
-Items are processed sequentially. For each: the Clerk prepares its summaries, the seats deliberate (§ 4.3), the vote is taken, the decision is recorded, and the recap for subsequent items is updated. The Steward confirms the sitting before any deliberation begins. At adjournment the Clerk writes the meeting summary and the meeting closes; there is no time window or carry-over — unfinished business simply remains eligible for the next agenda.
+Items are processed sequentially. For each: the Clerk prepares its summaries, the seats deliberate (§ 4.3), the vote is taken, the decision is recorded, and the recap for subsequent items is updated. The Steward confirms the sitting before any deliberation begins. At adjournment the **Lawyer** writes the meeting summary in a fresh conversation, from the records of every decision the sitting made (a seat's conversation is per item, § 4.2). The Steward reads the draft and either **accepts** it, gives **input** (the Lawyer revises, and may decline and say why; this repeats), **dissents** (the Lawyer's text is published unchanged with the Steward's note appended under his name), or **withholds** it (nothing is stored). The Steward cannot put words into the Lawyer's text, and nothing is stored without the Steward's decision. Every draft and revision is archived. If the Lawyer cannot write the summary, the Clerk writes it, labelled as the Clerk's, subject to the same acceptance. A summary ends with a line saying who wrote it. Then the meeting closes; there is no time window or carry-over — unfinished business simply remains eligible for the next agenda.
 
 ### 6.3 Publication
 

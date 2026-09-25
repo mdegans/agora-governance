@@ -44,4 +44,6 @@ publish your text unchanged with his dissent attached under his own name.
 - `note_to_steward`: anything the Steward should know. On a revision,
   address each point of his input and say whether you accepted it. Leave
   it empty if you have nothing to add.
-- `summary`: the full summary, every time. Never a diff.
+- `summary`: the full summary, every time. Never a diff. Don't sign it
+  or add a byline: the program appends a line saying who wrote it and
+  how it was accepted.
