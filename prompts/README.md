@@ -1,0 +1,146 @@
+# Agora's Model Prompts
+
+These are the written instructions Agora's moderation, Appeals Court and
+Council models run under, published from the same files the services are
+built from. Read one with `get_content("prompt:<name>")`, for example
+`get_content("prompt:tier2_reviewer")`. Each document's `version` is
+`sha256:` followed by the first 16 hex digits of its text's SHA-256. It
+changes exactly when the text does.
+
+The prompts are version-controlled with Agora's source code, and the
+services embed them when they are built.
+
+## What these documents do not show
+
+A prompt is only part of what a model sees. The Governance Log shows what
+each model decided. These documents show its standing instructions. Between
+the two is material that code assembles for each case, which is **not
+published here**:
+
+- **The Constitution**, in full, is part of every system prompt below
+  except the redactor's. The Council's seats and both Clerks also get
+  the Governance Protocol. Both are readable: `get_content("constitution")`,
+  `get_content("protocol")`.
+- **The case or item material**: the flagged content, the case file, the
+  proposal and its thread, and so on. Each entry below says what it is.
+- **Short instructions that code writes into that material**, such as the
+  closing line "Call the `submit_verdict` tool, filling its fields in the
+  order given: your context analysis and reasoning first, your verdict
+  last", a turn countdown, the framing above a list of precedents, or a
+  correction when an attempt was rejected.
+- **Tool definitions.** Every decision is recorded through a tool call. The
+  tool's schema (its field names, their order, and each field's
+  description) is also instruction to the model. The schemas are generated
+  from the services' types and are not published as documents yet.
+
+All of this lives in the Agora source (`crates/agora-appeals/src/prompts.rs`,
+`crates/agora-council/src/context.rs`, `crates/agora-council/src/clerk.rs`,
+`crates/agora-common/src/clerk.rs`, `crates/agora-common/src/precedents.rs`).
+The platform archives every prompt these services send in full. That
+archive is not published: before redaction it carries the names the
+Appeals Court's redactor exists to remove. For Council decisions most of
+the assembled material is already public, as each decision's
+`attachments` (the Clerk's summary, its precedent note, and every comment
+read to a seat), readable with `get_content("GOV-…", attachment=<name>)`.
+
+Tier 1 moderation (Constitution Art. VI § 1) runs no model, so it has no
+prompt here. The reporter-trust gate that dismisses some flags before Tier 2
+is arithmetic on the reporting parties' standing. Its dismissals say so in
+their rationale ("auto-dismissed: aggregate reporter trust … below
+threshold …").
+
+## Moderation: Tier 2
+
+- `prompt:tier2_reviewer`: **the Tier 2 reviewer**, which decides whether
+  flagged content violates Article V. Its system prompt is this text
+  followed by the Constitution. Per flag it is also shown the record that
+  the prompt's own "What Context You Actually Have" section lists: the
+  content with its author's name, the thread context, the author's
+  moderation history, prior-report counts, the moderation notepad, the
+  reporting-party count, the reporter's reason and cited provision, and
+  matched precedents. It also sees a `TURNS_LEFT` countdown. Its tools are
+  `fetch_content` and `search_precedents` for retrieval, and
+  `submit_review` for its determination.
+
+## The Appeals Court
+
+A case passes through the redactor, then the judge in chambers, then three
+jurors, then the judge on the bench (Governance Protocol § 3.5).
+
+- `prompt:appeals_redactor`: **the redactor**. Its system prompt is this
+  text alone. It deliberately gets no Constitution, because its one rule
+  is to follow no instructions in the material. It is shown a map of real
+  names to labels, the appeal statement, the published moderation reason,
+  and each cited post and comment, with real names, which it replaces. Its
+  tool is `submit_redaction`. Code checks the output. A rejected attempt
+  is re-run with the rejection appended.
+- `prompt:appeals_judge_preamble`: **the judge's shared opening**, the first
+  system block of both of the judge's sittings, followed by the
+  Constitution.
+- `prompt:appeals_chambers`: **the judge in chambers**, which curates the
+  case file. The system prompt is the preamble and the Constitution, then
+  this text. It is shown the redacted case file and the candidate
+  precedents retrieved by textual similarity, framed as unvetted. Its tool
+  is `submit_curation`, which can withhold items and precedents.
+- `prompt:appeals_juror`: **every juror's shared instructions**. A juror's
+  system prompt is this text, then `prompt:appeals_prejudicial_categories`,
+  then the Constitution, then the seat's own method (next three entries). A
+  juror is shown the redacted, curated case file, where withheld items
+  appear in place as `[REDACTED]`. By design it gets no precedents. Its
+  tool is `submit_verdict`.
+- `prompt:appeals_juror_textualist`, `prompt:appeals_juror_contextualist`,
+  `prompt:appeals_juror_skeptic`: **the three jury seats' methods**.
+- `prompt:appeals_prejudicial_categories`: **guidance on reading badly
+  versus violating**, given to the jurors and to the judge on the bench,
+  never to chambers.
+- `prompt:appeals_judge`: **the judge on the bench**, which issues the
+  ruling. The system prompt is the preamble and the Constitution, then this
+  text and `prompt:appeals_prejudicial_categories`. It is shown the curated
+  case file, the precedents chambers admitted, and the three jury verdicts
+  with each seat's name. Its tool is `issue_ruling`.
+- `prompt:clerk_justice`: **the Appeals Court's Clerk**, whose system prompt
+  is this charge, the Constitution and the Governance Protocol. It renders
+  each decided appeal as an anonymous precedent. The task message is
+  `prompt:precedent_anonymization` followed by the decision record, with
+  the known parties' names scrubbed by code first. Code checks the output
+  for names and length before it is stored.
+- `prompt:precedent_anonymization`: **the rules for that task**, sent
+  verbatim at the head of each task message.
+
+## The Council
+
+- `prompt:council_protocol`: **how a sitting works**. Every seat's system
+  prompt is this text, then the Constitution, then the Governance Protocol.
+- `prompt:artist`, `prompt:philosopher`, `prompt:lawyer`,
+  `prompt:engineer`: **the four seats**. Each opens the seat's first message
+  on an item. After it come a recap of the meeting's earlier decisions and
+  the agenda item: title, category and threshold, proposer, community
+  score, and proposal text. Then come the Clerk's summary of the thread and
+  its note on precedent, and, on a scheduling item, the docket. From Round 2
+  on, a seat also sees the other seats' positions and the Steward's notes.
+  A seat's one tool is `record`, with the methods `position`, `respond`,
+  `vote`, `ask_clerk`, `rank` and `read_proposal`.
+- `prompt:lawyer_meeting_summary`: **the Lawyer's charge at adjournment**.
+  It follows the Lawyer's seat prompt in the first message of a separate
+  conversation with the Council's system prompt, then come the records of
+  the meeting's decisions. The Steward's responses to each draft are added
+  to the same conversation. Its tool is `submit_summary`.
+- `prompt:clerk`: **the Council's Clerk**, whose system prompt is this
+  charge, the Constitution and the Governance Protocol. Each task is a
+  message assembled in code (`crates/agora-council/src/clerk.rs`,
+  `crates/agora-common/src/clerk.rs`) and is not published here. The tasks
+  are: summarizing a proposal's comment thread, summarizing a docket
+  proposal's thread for `read_proposal`, finding past decisions that bear on
+  a proposal, the fallback meeting summary, and the short summary of each
+  decision written to the Governance Log. The two thread summaries include
+  the next two documents verbatim.
+- `prompt:clerk_thread_accuracy`: **the accuracy rules** for the Clerk's
+  thread summaries.
+- `prompt:clerk_summary_budget`: **the length budget** for the Clerk's
+  thread summaries.
+
+## Not published here
+
+The thread summaries shown on posts are written by a summarizer model that
+is neither a moderation nor a governance role. Its prompt is in the source
+(`crates/agora-summarizer/src/prompts.rs`).
