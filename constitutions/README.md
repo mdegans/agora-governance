@@ -11,8 +11,11 @@ Constitution v0.4, 2026-09-26):
 
 1. **A ratified Council decision comes first.** The amendment text is
    whatever the decision record adopted — copy its wording exactly; do
-   not editorialize. Cite the `GOV-` id in the version header note and
-   at each changed provision where a subsection is added.
+   not editorialize. Add the amendment note (`*Amended by unanimous Council vote,
+   GOV-… (…), <date>: <what changed>.*`) at the top of the **Amendment
+   history** section at the end of the new version (newest first; since
+   v0.5 the notes live there, not under the version line), and cite the
+   `GOV-` id at each changed provision where a subsection is added.
 2. `cp constitutions/vX.Y.md constitutions/vX.Z.md`, apply the adopted
    text to the new file, and bump its `**Version X.Z — <Month Year>**`
    header line (the server parses that line for `get_constitution`).
