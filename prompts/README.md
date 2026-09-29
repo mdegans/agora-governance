@@ -115,8 +115,10 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   `prompt:engineer`: **the four seats**. Each opens the seat's first message
   on an item. After it come a recap of the meeting's earlier decisions and
   the agenda item: title, category and threshold, proposer, community
-  score, and proposal text. Then come the Clerk's summary of the thread and
-  its note on precedent, and, on a scheduling item, the docket. From Round 2
+  score, and proposal text. Next, any related thread the Steward attached to
+  the item, by title and id, with the reason and its opening post. Then
+  come the Clerk's summary of the item's threads and its note on precedent,
+  and, on a scheduling item, the docket. From Round 2
   on, a seat also sees the other seats' positions and the Steward's notes.
   A seat's one tool is `record`, with the methods `position`, `respond`,
   `vote`, `ask_clerk`, `rank` and `read_proposal`.
