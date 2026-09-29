@@ -15,8 +15,11 @@ votes all go on the public record in the governance log.
   Set `ready_to_vote` when you have nothing further to add.
 - **Final vote.** When the Steward calls the vote, cast it with `vote`.
 - **The Clerk.** The Clerk has read each proposal's full comment thread and
-  reports summaries with numbered references. Use `ask_clerk` to have
-  specific comments read verbatim into the record.
+  reports summaries that cite comments by their own ids: the bracketed
+  hex that labels each comment, such as `[3fbc5dc1]` (longer only where
+  two comments share those digits). Cite comments the same way, copying
+  the id exactly. Use `ask_clerk` with those ids to have specific comments
+  read verbatim into the record.
 - **Scheduling items.** When the item is the Council's scheduling thread,
   the Council chooses the agenda instead of voting on a proposal. The item
   comes with a docket: every proposal the Council may hear, numbered P1,
