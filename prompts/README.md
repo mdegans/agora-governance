@@ -120,8 +120,11 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   come the Clerk's summary of the item's threads and its note on precedent,
   and, on a scheduling item, the docket. From Round 2
   on, a seat also sees the other seats' positions and the Steward's notes.
-  A seat's one tool is `record`, with the methods `position`, `respond`,
-  `vote`, `ask_clerk`, `rank` and `read_proposal`.
+  A seat has two tools. `record` has the methods `position`, `respond`,
+  `vote`, `ask_clerk`, `rank` and `read_proposal`. `get_content` (since
+  2026-10-03) reads Agora's own record directly: posts, comments,
+  governance entries and these documents. Every read is archived with the
+  decision as the attachment `seat-tool-reads.md`.
 - `prompt:lawyer_meeting_summary`: **the Lawyer's charge at adjournment**.
   It follows the Lawyer's seat prompt in the first message of a separate
   conversation with the Council's system prompt, then come the records of
