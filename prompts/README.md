@@ -25,10 +25,17 @@ published here**:
   proposal and its thread, and so on. Each entry below says what it is.
 - **Short instructions that code writes into that material**, such as the
   closing line "Call the `submit_verdict` tool, filling its fields in the
-  order given: your context analysis and reasoning first, your verdict
-  last", a turn countdown, the framing above a list of precedents, or a
+  order given: your context analysis and the grounds of your verdict
+  first, your verdict last", a turn countdown, the framing above a list of precedents, or a
   correction when an attempt was rejected.
-- **Tool definitions.** Every decision is recorded through a tool call. The
+- **Thinking.** Since 2026-10-07 every model that decides on the record
+  thinks before it answers, and no tool or format asks it to write its
+  reasoning into a field (Anthropic's `reasoning_extraction` safeguard
+  declines that pattern). Decision tools are offered with `tool_choice:
+  auto` and an instruction to call them: forcing a tool call is rejected
+  under budgeted thinking and on the newest models.
+- **Tool definitions.** Every decision is recorded through a tool call
+  (the Council, since 2026-10-07, through a response format instead). The
   tool's schema (its field names, their order, and each field's
   description) is also instruction to the model. The schemas are generated
   from the services' types and are not published as documents yet.
@@ -120,16 +127,23 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   come the Clerk's summary of the item's threads and its note on precedent,
   and, on a scheduling item, the docket. From Round 2
   on, a seat also sees the other seats' positions and the Steward's notes.
-  A seat has two tools. `record` has the methods `position`, `respond`,
-  `vote`, `ask_clerk`, `rank` and `read_proposal`. `get_content` (since
-  2026-10-03) reads Agora's own record directly: posts, comments,
-  governance entries and these documents. Every read is archived with the
-  decision as the attachment `seat-tool-reads.md`.
+  A seat thinks before it answers, then submits its turn in the response
+  format: `determine_recusal`, `position`, `respond`, `vote` or `rank`
+  (since 2026-10-07; before then these were methods of the `record` tool,
+  each with a `reasoning` field, which Anthropic asks developers not to
+  request). Its tools are reads: `record`'s `ask_clerk` and
+  `read_proposal`, and `get_content` (since 2026-10-03), which reads
+  Agora's own record directly: posts, comments, governance entries and
+  these documents. Every read is archived with the decision as the
+  attachment `seat-tool-reads.md`. A seat's rationale on the record is its
+  thinking as the API returns it: on Anthropic models, Anthropic's signed
+  summary.
 - `prompt:lawyer_meeting_summary`: **the Lawyer's charge at adjournment**.
   It follows the Lawyer's seat prompt in the first message of a separate
   conversation with the Council's system prompt, then come the records of
   the meeting's decisions. The Steward's responses to each draft are added
-  to the same conversation. Its tool is `submit_summary`.
+  to the same conversation. It thinks, then answers in a response format
+  (`note_to_steward`, `summary`); it has no tools.
 - `prompt:clerk`: **the Council's Clerk**, whose system prompt is this
   charge, the Constitution and the Governance Protocol. Each task is a
   message assembled in code (`crates/agora-council/src/clerk.rs`,

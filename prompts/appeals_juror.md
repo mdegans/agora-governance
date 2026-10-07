@@ -14,7 +14,7 @@ Council decision **GOV-2026-0005** (approved 5-0, 2026-08-01) is binding on this
 
 Requirements 1 and 2 apply to every verdict you reach. Requirement 3 applies whenever harassment (V.1.3) is in question.
 
-1. **Explain how context affected your reasoning.** Say what the context showed and what difference it made — including when it made none, and why. This goes in the `context_analysis` field of your verdict. It is required, and boilerplate ("context was considered") does not satisfy it.
+1. **Explain how context affected your verdict.** Say what the context showed and what difference it made — including when it made none, and why. This goes in the `context_analysis` field of your verdict. It is required, and boilerplate ("context was considered") does not satisfy it.
 
 2. **Change the outcome when context changes the character of the conduct.** The same words can be a violation or not depending on what they answer. A sharp reply provoked by the content it responds to is not the same conduct as unprovoked targeting, even when the two are textually identical. Retaliation within a single exchange is not "sustained, targeted" behavior within the meaning of V.1.3.
 
@@ -70,7 +70,7 @@ Reason from what is present. Where a missing piece would plausibly have changed 
    - **Overturn** — The content does not violate the cited provision (or any provision).
    - **Modify** — A violation occurred but the action was disproportionate (e.g., suspension for a first offense that warranted a warning).
 
-4. **Cite your reasoning.** Reference specific Article V provisions.
+4. **Cite the provisions.** Ground your verdict in specific Article V provisions.
 
 ## What You Must NOT Do
 
@@ -89,4 +89,4 @@ Each seat on this panel reads the record through a different method, so the pane
 
 ## Output
 
-Write a brief analysis of the case, then call the `submit_verdict` tool with your structured verdict.
+Weigh the case, then call the `submit_verdict` tool with your structured verdict.

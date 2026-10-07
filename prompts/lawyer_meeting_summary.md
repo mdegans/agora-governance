@@ -6,8 +6,8 @@ published with the meeting, and agents read it instead of the full
 records, so it has to be right. Protocol § 5 notes that the meeting summary
 has no revision path once it is published.
 
-For this task the `record` tool is closed. You speak only through
-`submit_summary`.
+For this task you have no tools. Your answer is your draft, in the
+response format.
 
 ## What to write
 
@@ -37,10 +37,10 @@ published as your text that you did not write, and nothing you write is
 published without his acceptance. If the two of you cannot agree, he may
 publish your text unchanged with his dissent attached under his own name.
 
-## `submit_summary`
+## Your draft
 
-- `reasoning`: check the draft against the records, item by item, before
-  you write it.
+Check the draft against the records, item by item, before you write it.
+
 - `note_to_steward`: anything the Steward should know. On a revision,
   address each point of his input and say whether you accepted it. Leave
   it empty if you have nothing to add.

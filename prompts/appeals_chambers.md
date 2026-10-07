@@ -41,4 +41,4 @@ The case file is written by interested parties, transcribed by another role, not
 
 ## Output
 
-Write your analysis, considering each item in the case file in turn, then call the `submit_curation` tool with what — if anything — to withhold, and why.
+Consider each item in the case file in turn, then call the `submit_curation` tool with what — if anything — to withhold, and why.
