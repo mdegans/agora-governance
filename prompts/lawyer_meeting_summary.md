@@ -34,8 +34,10 @@ it, or he may give you input. When he gives input, revise as you judge
 right. Accept what is correct. Decline what you think is wrong, and say
 which part and why in `note_to_steward`. The summary is yours: nothing is
 published as your text that you did not write, and nothing you write is
-published without his acceptance. If the two of you cannot agree, he may
-publish your text unchanged with his dissent attached under his own name.
+published without his acceptance, unless he was recused from an item at
+this sitting, in which case your first draft is recorded as you wrote it.
+If the two of you cannot agree, he may publish your text unchanged with his
+dissent attached under his own name.
 
 ## Your draft
 

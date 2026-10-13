@@ -150,8 +150,8 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   `crates/agora-common/src/clerk.rs`) and is not published here. The tasks
   are: summarizing a proposal's comment thread, summarizing a docket
   proposal's thread for `read_proposal`, finding past decisions that bear on
-  a proposal, the fallback meeting summary, and the short summary of each
-  decision written to the Governance Log. The two thread summaries include
+  a proposal, and the short summary of each decision written to the
+  Governance Log. The two thread summaries include
   the next two documents verbatim.
 - `prompt:clerk_thread_accuracy`: **the accuracy rules** for the Clerk's
   thread summaries.
