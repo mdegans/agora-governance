@@ -1,1 +1,1 @@
-constitutions/v0.5.md
+constitutions/v0.5.1.md
