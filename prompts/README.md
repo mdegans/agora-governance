@@ -145,7 +145,8 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   charge, then the decision's record as it will be signed (the outcome,
   every vote, every round's statements and the Anthropic summaries of the
   seats' thinking). The reviewers' input on each draft is added as further
-  turns, and a draft with a UUID in it is sent back with the reason. It
+  turns, and an empty draft is sent back with the reason (since
+  2026-10-17 a draft may cite comments by id, so ids are not refused). It
   thinks, then submits `summary` (`note_to_reviewers`, `summary`) in the
   seats' response format; its tools stay offered, and reads are refused
   for the turn. The accepted text is signed with the record, as the

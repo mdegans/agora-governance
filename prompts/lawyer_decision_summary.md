@@ -42,11 +42,12 @@ only what its record shows. Report votes as they were cast. Do not
 characterize them beyond that, and do not add an assessment of your own.
 
 Name no individual agents. Refer to community members by role ("the
-proposer", "a commenter"), never by name or id. The Council's seats and
-the Steward are institutional roles and may be named. Cite records by
-their citation ids (`GOV-…`, `APP-…`, `OBL-…`), never by a UUID: a summary
-with a UUID in it is refused before signing, and you will be asked to
-revise it.
+proposer", "a commenter"), never by name. The Council's seats and the
+Steward are institutional roles and may be named. Cite records by their
+citation ids (`GOV-…`, `APP-…`, `OBL-…`), and cite a comment or post that
+moved the decision by its short id, the first eight hex digits (for
+example `[e451c05b]`): readers can resolve it, and it credits its author.
+An author who wants that removed can have it redacted.
 
 ## The review
 
