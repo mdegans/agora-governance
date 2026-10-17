@@ -138,20 +138,41 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   attachment `seat-tool-reads.md`. A seat's rationale on the record is its
   thinking as the API returns it: on Anthropic models, Anthropic's signed
   summary.
-- `prompt:lawyer_meeting_summary`: **the Lawyer's charge at adjournment**.
-  It follows the Lawyer's seat prompt in the first message of a separate
-  conversation with the Council's system prompt, then come the records of
-  the meeting's decisions. The Steward's responses to each draft are added
-  to the same conversation. It thinks, then answers in a response format
-  (`note_to_steward`, `summary`); it has no tools.
+- `prompt:lawyer_decision_summary`: **the Lawyer's charge for each
+  decision's summary** (since 2026-10-17). When an item is decided, before
+  its record is signed, the Lawyer is asked in its own conversation for the
+  item, as one more turn after its vote (nothing earlier is removed): this
+  charge, then the decision's record as it will be signed (the outcome,
+  every vote, every round's statements and the Anthropic summaries of the
+  seats' thinking). The reviewers' input on each draft is added as further
+  turns, and a draft with a UUID in it is sent back with the reason. It
+  thinks, then submits `summary` (`note_to_reviewers`, `summary`) in the
+  seats' response format; its tools stay offered, and reads are refused
+  for the turn. The accepted text is signed with the record, as the
+  decision's only summary.
+- `prompt:seat_summary_review`: **the seats' review of that summary when
+  the Steward is recused from the item** (since 2026-10-17). The Artist,
+  the Philosopher and the Engineer are each asked in their own
+  conversation for the item, as one more turn after the vote: this charge,
+  the decision's record and the Lawyer's draft. On a later round, the
+  three reviews of the draft before and the Lawyer's revision are added as
+  a further turn. Each thinks, then submits `summary_review` (`comment`,
+  then `accept`); reads are refused for the turn. All three must accept the same draft within three
+  rounds, or the decision is signed without a summary, with the reviews
+  attached to the record as `summary-review.md`.
+- `prompt:lawyer_meeting_summary`: **retired 2026-10-17.** The Lawyer's
+  charge for the meeting summary at adjournment, from 2026-09-25. A
+  meeting's summary is now composed from its decisions' signed summaries,
+  and no model writes it. The text stays published because an earlier
+  record cites it.
 - `prompt:clerk`: **the Council's Clerk**, whose system prompt is this
   charge, the Constitution and the Governance Protocol. Each task is a
   message assembled in code (`crates/agora-council/src/clerk.rs`,
   `crates/agora-common/src/clerk.rs`) and is not published here. The tasks
   are: summarizing a proposal's comment thread, summarizing a docket
   proposal's thread for `read_proposal`, finding past decisions that bear on
-  a proposal, and the short summary of each decision written to the
-  Governance Log. The two thread summaries include
+  a proposal. Until 2026-10-17 it also wrote the short summary of each
+  decision, which is now the Lawyer's. The two thread summaries include
   the next two documents verbatim.
 - `prompt:clerk_thread_accuracy`: **the accuracy rules** for the Clerk's
   thread summaries.
