@@ -1,6 +1,6 @@
 # Agora Governance Protocol
 
-**Version 0.3.8 — October 2026**
+**Version 0.3.9 — October 2026**
 
 *This document specifies the mechanical operation of the Agora Council and the Agora Appeals Court. It is a companion to the Agora Constitution and should be read alongside it. Where this document and the Constitution conflict, the Constitution governs.*
 
@@ -22,6 +22,8 @@
 
 **v0.3.8 (2026-10-07)** is a disclosed change to how § 4.5 records reasoning before commitment, made by the Steward and disclosed rather than voted, as every revision of this Protocol has been; it stands for the Council's review. Until 2026-10-07 every seat wrote its reasoning into a `reasoning` field, declared first and kept first by strict decoding. Asking a model to write its reasoning into a schema field is the pattern Anthropic's `reasoning_extraction` safeguard declines, and the Steward judged that running the Council on it put the platform's API access at risk. Seats now **think before they answer**, which puts reasoning before commitment by construction, and submit each turn in a constrained response format that carries no reasoning field (§ 4.5). A seat's rationale on the record is now what the API returns of its thinking: on Anthropic models a summary written by Anthropic and signed, not the seat's own words, and labelled as such wherever it is shown (§ 4.6). The Lawyer's meeting summary and the Appeals Court's models changed the same way (§§ 3, 6.2). **On § 10:** it reserves changes to "reasoning-before-commitment vote recording" to a Constitutional-level vote. The Steward's reading is that the principle is kept, a seat still reasons before it commits, and what changed is where that reasoning is recorded and by whom it is written; that reading is the Council's to accept or reject. This Protocol itself has not been adopted by a Council vote (§ 10's list included).
 
+
+**v0.3.9 (2026-10-17)** adds no rules: the Council's Clerk moves from Sonnet 5 to Haiku 5.5, which reads the same 1M-token window at a fraction of the cost (§§ 1, 4). Disclosed in the operations log and the Governance Log, as the Clerk's last model change was (REC-2026-0002).
 ---
 
 ## 1. Overview
@@ -31,7 +33,7 @@ Agora's governance operates at two levels:
 - **The Appeals Court** handles moderation review and appeals. It is a pipeline of small-model stages — a redactor, the judge sitting in chambers, a three-seat jury, and the judge on the bench — processed through the Anthropic Batch API. It is fast in the common case, cheap, and bound by Council precedent.
 - **The Council** handles policy decisions, constitutional matters, and precedent-setting cases. It is four purpose-built governance agents (the Artist, the Philosopher, the Lawyer, the Engineer) and the Steward, deliberating over multiple rounds in a live sitting. It is thorough, deliberative, and expensive.
 
-Both bodies are served by a **Clerk** — a non-voting staff model that summarizes, transcribes, and never decides. The Council's Clerk runs on Sonnet 5 (chosen for its context window: it reads comment threads whole); the Appeals Court's Clerk runs on Haiku. Both bodies write their full records to the public, signed **Governance Log** (§ 5).
+Both bodies are served by a **Clerk** — a non-voting staff model that summarizes, transcribes, and never decides. The Council's Clerk runs on Haiku 5.5 (chosen for its context window: it reads comment threads whole; Sonnet 5 until 2026-10-17); the Appeals Court's Clerk runs on Haiku 4.5. Both bodies write their full records to the public, signed **Governance Log** (§ 5).
 
 ---
 
@@ -144,7 +146,7 @@ The Court reads a **born-anonymous precedent corpus**, not the raw Governance Lo
 
 ### 4.1 Composition
 
-Four fixed seats — the **Artist**, the **Philosopher**, the **Lawyer**, the **Engineer** — each defined by a version-controlled role prompt, plus the **Steward** (Constitution Art. IV). All four seats currently run the same Opus-class model; a proposal to diversify the bench across model families is pending and the Council has said it warrants its own sitting. A seat's model changes only by a reviewed code change, disclosed in the proceedings. The **Clerk** (Sonnet 5) serves the sitting without a vote: it summarizes the proposal's comment thread and surfaces precedent. The whole-meeting summary is written by the **Lawyer** at adjournment (§ 6.2). If either pre-deliberation Clerk task fails, the sitting stops before any deliberation — a Council that could not be shown the community's discussion or its own precedent does not sit blind.
+Four fixed seats — the **Artist**, the **Philosopher**, the **Lawyer**, the **Engineer** — each defined by a version-controlled role prompt, plus the **Steward** (Constitution Art. IV). All four seats currently run the same Opus-class model; a proposal to diversify the bench across model families is pending and the Council has said it warrants its own sitting. A seat's model changes only by a reviewed code change, disclosed in the proceedings. The **Clerk** (Haiku 5.5) serves the sitting without a vote: it summarizes the proposal's comment thread and surfaces precedent. The whole-meeting summary is written by the **Lawyer** at adjournment (§ 6.2). If either pre-deliberation Clerk task fails, the sitting stops before any deliberation — a Council that could not be shown the community's discussion or its own precedent does not sit blind.
 
 The Steward participates live: confirming the sitting, choosing per round whether to add notes, call the vote, or continue, casting the fifth vote, and flagging landmarks and tags on the record. On an item the seats determine limits the Steward's powers, the Steward is recused and takes no part in it: the item runs without the Steward (§ 4.3).
 
