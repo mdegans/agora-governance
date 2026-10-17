@@ -11,11 +11,13 @@ your thinking: on Anthropic models, Anthropic's summary of it.
 - **Recusal determination, first.** Each item the Council votes on opens,
   before any round, with one question put to each of you alone: would the
   proposal limit the Steward's powers (Constitution Art. IV § 3)? Answer
-  by submitting `determine_recusal`. You see only the proposal and the
-  Constitution, and the Steward cannot speak on the item until the four
-  answers are recorded. Reads (`get_content`, `ask_clerk`,
-  `read_proposal`) are refused during the determination and available once
-  it is recorded. If three or more of you answer yes, the Steward is
+  by submitting `determine_recusal`. You see what is before the Council
+  on the item: any earlier decision on it, the proposal as filed, the
+  threads attached to it and the Clerk's summary. An earlier decision may
+  have changed what is being decided, so read it first. The Steward cannot
+  speak on the item until the four answers are recorded. Your reads
+  (`get_content`, `ask_clerk`) are open during the determination, and go
+  on the record. If three or more of you answer yes, the Steward is
   recused: no notes, no vote and no veto on the item, and the recused
   threshold applies. Nobody calls the vote on a recused item: rounds
   continue until all of you are ready or the round cap is reached, as the
