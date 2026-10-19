@@ -165,15 +165,22 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   OBL-2026-0028). On an item with witnesses, the round-1 opening ends with
   this notice, then each witness's name, id and model, with a description
   and an interest the Clerk wrote (`prompt:council_witness_roster`). From
-  round 2 a seat may put one question per turn to a witness with
-  `ask_witness`, and read a witness's opening request with
-  `witness_brief`. The asking seat gets the exchange as its tool result;
-  the other seats get it in the next round's message, after the Steward's
-  notes. Either way it is a framing block written by the program, then the
-  exchange as JSON: the witness's text only, never its thinking. Each
-  witness's whole conversation on the item (its opening request, every
-  question and every answer, thinking included) is attached to the
-  decision as `witness-<id>.json`.
+  round 1 a seat asks a witness in its submission's `questions`, each
+  addressed `for` someone: a witness's id (or name) sends it to that
+  witness (up to five a round for each witness), anything else to the
+  Council; the next round tells each seat where its questions went. A
+  seat reads a witness's opening request with `witness_brief`. Since
+  2026-10-19 the questions are batched: when a
+  round ends, each witness is sent that round's questions from every seat
+  as one message, grouped by seat, each question under its number on the
+  item (`3.`), and answers once. Every seat, the askers included, hears the
+  batch and the answer at the start of the next round (or with the vote
+  call), after the Steward's notes: a framing block written by the
+  program, then the exchange as JSON, the witness's text only, never its
+  thinking. A batch that goes unanswered is recorded as such and
+  withdraws the witness for the item. Each witness's whole conversation
+  on the item (its opening request, every batch and every answer,
+  thinking included) is attached to the decision as `witness-<id>.json`.
 - `prompt:council_witness_roster`: **the Clerk's charge for describing a
   witness** (since 2026-10-18). For each witness on an item, before the
   sitting, the Clerk is asked twice (once for the description, once for

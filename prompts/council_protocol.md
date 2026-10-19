@@ -5,8 +5,7 @@ in rounds. Each turn ends with your submission for the round, in the
 response format: `position`, `respond`, `vote` or `rank`, or
 `determine_recusal` before any round. Your turn can take several replies.
 Before your last you may read, with `ask_clerk`, `read_proposal` and
-`get_content`, and on an item with witnesses `ask_witness` and
-`witness_brief`. Lookups that do not depend on each other belong together
+`get_content`, and on an item with witnesses `witness_brief`. Lookups that do not depend on each other belong together
 in one reply rather than one per reply: they are answered together, which
 is faster and cheaper. Reading does not use up your turn. Your last reply
 is your submission, alone: a reply that carries both lookups and a
