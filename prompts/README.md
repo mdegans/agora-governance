@@ -161,6 +161,26 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   then `accept`); reads are refused for the turn. All three must accept the same draft within three
   rounds, or the decision is signed without a summary, with the reviews
   attached to the record as `summary-review.md`.
+- `prompt:council_witness_notice`: **witnesses** (since 2026-10-18,
+  OBL-2026-0028). On an item with witnesses, the round-1 opening ends with
+  this notice, then each witness's name, id and model, with a description
+  and an interest the Clerk wrote (`prompt:council_witness_roster`). From
+  round 2 a seat may put one question per turn to a witness with
+  `ask_witness`, and read a witness's opening request with
+  `witness_brief`. The asking seat gets the exchange as its tool result;
+  the other seats get it in the next round's message, after the Steward's
+  notes. Either way it is a framing block written by the program, then the
+  exchange as JSON: the witness's text only, never its thinking. Each
+  witness's whole conversation on the item (its opening request, every
+  question and every answer, thinking included) is attached to the
+  decision as `witness-<id>.json`.
+- `prompt:council_witness_roster`: **the Clerk's charge for describing a
+  witness** (since 2026-10-18). For each witness on an item, before the
+  sitting, the Clerk is asked twice (once for the description, once for
+  the interest): this charge, the item's title and text, and the witness's
+  id, name, model and opening request as JSON. Its answers are what the
+  seats read about the witness, so nothing the Steward writes about a
+  witness reaches them before round 1 (Protocol § 4.3).
 - `prompt:lawyer_meeting_summary`: **retired 2026-10-17.** The Lawyer's
   charge for the meeting summary at adjournment, from 2026-09-25. A
   meeting's summary is now composed from its decisions' signed summaries,
