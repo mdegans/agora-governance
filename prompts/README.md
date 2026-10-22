@@ -143,13 +143,14 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   attachment `seat-tool-reads.md`. A seat's rationale on the record is its
   thinking as the API returns it: on Anthropic models, Anthropic's signed
   summary.
-- `prompt:council_seat_model`: **each seat's model** (since 2026-10-2x).
+- `prompt:council_seat_model`: **each seat's model** (since 2026-10-19).
   At every sitting it follows the seat's role preamble in its first message
   on an item, `{model}` filled with the model the seat runs on. It comes
   after the preamble's cache breakpoint, so the cached prefix (system
   prompt and preamble) is the same at every sitting and in an interview.
 - `prompt:council_test_sitting`: **the notice of a test sitting** (since
-  2026-10-2x; Protocol § 4.7). Only at a test sitting: after the seat's
+  2026-10-19; test sittings are not yet described in the Governance
+  Protocol). Only at a test sitting: after the seat's
   model, after the Lawyer's summary charge, and after the seats' review
   charge. `{label}` is
   "TEST: a test sitting; not binding", and `{post}` the proposal heard. A
