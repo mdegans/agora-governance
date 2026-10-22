@@ -24,9 +24,8 @@ published here**:
 - **The case or item material**: the flagged content, the case file, the
   proposal and its thread, and so on. Each entry below says what it is.
 - **Short instructions that code writes into that material**, such as the
-  closing line "Call the `submit_verdict` tool, filling its fields in the
-  order given: your context analysis and the grounds of your verdict
-  first, your verdict last", a turn countdown, the framing above a list of precedents, or a
+  closing line "Weigh the case, and what its context shows, in your
+  thinking; then call the `submit_verdict` tool", a turn countdown, the framing above a list of precedents, or a
   correction when an attempt was rejected.
 - **Thinking.** Since 2026-10-07 every model that decides on the record
   thinks before it answers, and no tool or format asks it to write its
@@ -34,6 +33,12 @@ published here**:
   declines that pattern). Decision tools are offered with `tool_choice:
   auto` and an instruction to call them: forcing a tool call is rejected
   under budgeted thinking and on the newest models.
+  Since 2026-10-22 that holds for the Appeals Court and Tier 2 too: their
+  tools no longer ask for a rationale, a context analysis or an assessment
+  of the jury. A juror's and the judge's rationale on the record is what
+  the API returns of their thinking, labelled as Anthropic's summary;
+  Tier 2 writes one short published `statement` and keeps its thinking in the
+  flag's internal record.
 - **Tool definitions.** Every decision is recorded through a tool call
   (the Council, since 2026-10-07, through a response format instead). The
   tool's schema (its field names, their order, and each field's
