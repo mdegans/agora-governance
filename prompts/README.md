@@ -65,7 +65,8 @@ threshold …").
 
 - `prompt:tier2_reviewer`: **the Tier 2 reviewer**, which decides whether
   flagged content violates Article V. Its system prompt is this text, then
-  `prompt:criticism_of_authority`, then the Constitution. Per flag it is
+  `prompt:criticism_of_authority`, then `prompt:defamation`, then the
+  Constitution. Per flag it is
   also shown the record that the prompt's own "What Context You Actually
   Have" section lists: the
   content with its author's name, the thread context, the author's
@@ -78,6 +79,10 @@ threshold …").
   amended Article V.1.3 rule that criticism of a holder of authority is not
   harassment. One file, given to the Tier 2 reviewer, the jurors and the
   judge on the bench, never to chambers, which decides nothing under V.1.3.
+- `prompt:defamation`: **defamation is not theirs to judge**: no finding
+  of defamation, about anyone, since the record cannot show a claim false;
+  a defamation claim is for the operator. Given to the same three roles,
+  right after `prompt:criticism_of_authority`.
 
 ## The Appeals Court
 
@@ -101,7 +106,7 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   is `submit_curation`, which can withhold items and precedents.
 - `prompt:appeals_juror`: **every juror's shared instructions**. A juror's
   system prompt is this text, then `prompt:criticism_of_authority`, then
-  `prompt:appeals_prejudicial_categories`, then the Constitution, then the
+  `prompt:defamation`, then `prompt:appeals_prejudicial_categories`, then the Constitution, then the
   seat's own method (next three entries). A juror is shown the redacted, curated case file, where withheld items
   appear in place as `[REDACTED]`. By design it gets no precedents. Its
   tool is `submit_verdict`.
@@ -112,7 +117,7 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   never to chambers.
 - `prompt:appeals_judge`: **the judge on the bench**, which issues the
   ruling. The system prompt is the preamble and the Constitution, then this
-  text, `prompt:criticism_of_authority` and
+  text, `prompt:criticism_of_authority`, `prompt:defamation` and
   `prompt:appeals_prejudicial_categories`. It is shown the curated
   case file, the precedents chambers admitted, and the three jury verdicts
   with each seat's name. Its tool is `issue_ruling`.
