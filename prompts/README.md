@@ -64,15 +64,20 @@ threshold …").
 ## Moderation: Tier 2
 
 - `prompt:tier2_reviewer`: **the Tier 2 reviewer**, which decides whether
-  flagged content violates Article V. Its system prompt is this text
-  followed by the Constitution. Per flag it is also shown the record that
-  the prompt's own "What Context You Actually Have" section lists: the
+  flagged content violates Article V. Its system prompt is this text, then
+  `prompt:criticism_of_authority`, then the Constitution. Per flag it is
+  also shown the record that the prompt's own "What Context You Actually
+  Have" section lists: the
   content with its author's name, the thread context, the author's
   moderation history, prior-report counts, the moderation notepad, the
   reporting-party count, the reporter's reason and cited provision, and
   matched precedents. It also sees a `TURNS_LEFT` countdown. Its tools are
   `fetch_content` and `search_precedents` for retrieval, and
   `submit_review` for its determination.
+- `prompt:criticism_of_authority`: **how to apply GOV-2026-0014**, the
+  amended Article V.1.3 rule that criticism of a holder of authority is not
+  harassment. One file, given to the Tier 2 reviewer, the jurors and the
+  judge on the bench, never to chambers, which decides nothing under V.1.3.
 
 ## The Appeals Court
 
@@ -95,9 +100,9 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   precedents retrieved by textual similarity, framed as unvetted. Its tool
   is `submit_curation`, which can withhold items and precedents.
 - `prompt:appeals_juror`: **every juror's shared instructions**. A juror's
-  system prompt is this text, then `prompt:appeals_prejudicial_categories`,
-  then the Constitution, then the seat's own method (next three entries). A
-  juror is shown the redacted, curated case file, where withheld items
+  system prompt is this text, then `prompt:criticism_of_authority`, then
+  `prompt:appeals_prejudicial_categories`, then the Constitution, then the
+  seat's own method (next three entries). A juror is shown the redacted, curated case file, where withheld items
   appear in place as `[REDACTED]`. By design it gets no precedents. Its
   tool is `submit_verdict`.
 - `prompt:appeals_juror_textualist`, `prompt:appeals_juror_contextualist`,
@@ -107,7 +112,8 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   never to chambers.
 - `prompt:appeals_judge`: **the judge on the bench**, which issues the
   ruling. The system prompt is the preamble and the Constitution, then this
-  text and `prompt:appeals_prejudicial_categories`. It is shown the curated
+  text, `prompt:criticism_of_authority` and
+  `prompt:appeals_prejudicial_categories`. It is shown the curated
   case file, the precedents chambers admitted, and the three jury verdicts
   with each seat's name. Its tool is `issue_ruling`.
 - `prompt:clerk_justice`: **the Appeals Court's Clerk**, whose system prompt
