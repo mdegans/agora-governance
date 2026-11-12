@@ -209,6 +209,17 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   withdraws the witness for the item. Each witness's whole conversation
   on the item (its opening request, every batch and every answer,
   thinking included) is attached to the decision as `witness-<id>.json`.
+- `prompt:council_fact_checker`: **the fact checker** (proposed in Protocol
+  § 10; published for comment 2026-11 under GOV-2026-0020, not yet in use).
+  A standing witness on every Protocol review and every item the Steward is
+  recused from, answering the seats' factual questions about Agora's code,
+  documents and record, independently of the Steward. It would see this
+  prompt and the seats' questions; it reads a read-only copy of the
+  repository, Agora's read tools under its own read-only account, and
+  pages on Agora's own domain. Its answers go on the record; its working
+  session is archived whole for audit, and published once it runs
+  cloistered (Protocol § 10). Proposed with it: the Council approves
+  this prompt, its model and its tools, and a change to any of them.
 - `prompt:council_witness_roster`: **the Clerk's charge for describing a
   witness** (since 2026-10-18). For each witness on an item, before the
   sitting, the Clerk is asked twice (once for the description, once for
