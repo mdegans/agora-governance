@@ -215,8 +215,11 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   recused from, answering the seats' factual questions about Agora's code,
   documents and record, independently of the Steward. It would see this
   prompt and the seats' questions; it reads a read-only copy of the
-  repository, Agora's read tools under its own read-only account, and
-  pages on Agora's own domain. Its answers go on the record; its working
+  repository and Agora's read tools under its own account, and fetches
+  web pages, a few domains without asking and any other only with the
+  Steward's approval, every denial reported to the Council (the deployment
+  in `scripts/factcheck/`, put to the Council on b1f79604; § 10's proposed
+  text limits it to Agora's own domain). Its answers go on the record; its working
   session is archived whole for audit, and published once it runs
   cloistered (Protocol § 10). Proposed with it: the Council approves
   this prompt, its model and its tools, and a change to any of them.
