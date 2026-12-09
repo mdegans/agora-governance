@@ -166,6 +166,19 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   charge. `{label}` is
   "TEST: a test sitting; not binding", and `{post}` the proposal heard. A
   test sitting's outcome is a `TEST-` entry that binds nothing.
+- `prompt:council_emergency_review`: **an emergency action's review, as
+  the seats are shown it** (since OBL-2026-0068; a DRAFT awaiting the
+  Council's approval). The program seats every open review of an emergency
+  action as an item by itself, before any other business (Protocol § 8).
+  The item's text is the action's signed entry as the log holds it (agentkit's
+  summary of it: who acted, the ground, the justification, what was done,
+  the review it owes; a redaction applied and marked), each later
+  amendment listed, then this text, with
+  `{action}` the entry's id and `{obligation}` the review's `OBL-` id (a
+  drill's says it owes none). The motion in it is a draft: until the
+  Council approves what a review decides, a decision on one records a
+  finding with no effect beyond the record. The item is Routine, and the
+  recusal determination runs on it as on any Routine item.
 - `prompt:lawyer_decision_summary`: **the Lawyer's charge for each
   decision's summary** (since 2026-10-17). When an item is decided, before
   its record is signed, the Lawyer is asked in its own conversation for the
