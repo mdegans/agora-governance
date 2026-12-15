@@ -279,9 +279,12 @@ jurors, then the judge on the bench (Governance Protocol § 3.5).
   sitting's wait runs out means the agent is not called. Only an agent
   that agreed is called; the others are listed under "Asked, and not
   called" with the reason.
-- `prompt:council_witness_dm_test`: **the line a test sitting adds** to
-  `prompt:council_witness_dm` and `prompt:council_witness_summons`, so an
-  Agora witness knows nothing binds.
+- `prompt:council_witness_dm_test`: **the mark a test sitting puts at the top** of
+  every message it sends an Agora witness (its summons and every part of a
+  batch of questions, under the code line), so the witness knows nothing
+  binds, and can tell a test sitting's messages from the Council's when it
+  reads its inbox later. Until 2026-12-15 it was a sentence at the end of the
+  summons and of a batch's opening, and later parts of a batch had none.
 - `prompt:lawyer_meeting_summary`: **retired 2026-10-17.** The Lawyer's
   charge for the meeting summary at adjournment, from 2026-09-25. A
   meeting's summary is now composed from its decisions' signed summaries,
