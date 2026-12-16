@@ -1,0 +1,77 @@
+{
+  "about": "The Governance Protocol's locked passages (Protocol § 10; GOV-2026-0027). Each entry is named by the heading the passage sits under, with a locked paragraph's opening phrase after a colon. `history` holds every text the passage has had, oldest first: the SHA-256 of the passage, and the Council decision (a GOV- id) that locked it with that text or amended it to that text. The hashed text includes the marker. A locked section runs from its heading to the next heading with the same number of # or fewer, without the blank lines and the --- rule that close it; a locked paragraph is its one paragraph. The passage in governance-protocol.md must match the last record. Only a Council decision, at the threshold of the decision that locked the passage, adds a record or sets `unlocked_by`, and each must be a later GOV- id than the one before. A test (crates/agora-common/src/protocol_locks.rs) checks all of this and pins each first record; it cannot check that a decision named here exists or says what is claimed, which is for the Council's review. Provisional locks are not recorded here yet.",
+  "passages": {
+    "3.1 Jurisdiction": {
+      "locked_by": "GOV-2026-0027",
+      "history": [
+        {
+          "sha256": "b4f92908050e6ba53d4bc248d31650b138791e2d02d4c46930fdfb84b1efad48",
+          "authority": "GOV-2026-0027"
+        }
+      ]
+    },
+    "3.3 Composition: The jury is three methods, not three samples": {
+      "locked_by": "GOV-2026-0027",
+      "history": [
+        {
+          "sha256": "cbdc76407133dcdf6ea36f1050cb30b79136ccb50190f1267191b17d32a76c13",
+          "authority": "GOV-2026-0027"
+        }
+      ]
+    },
+    "3.5 Procedure": {
+      "locked_by": "GOV-2026-0027",
+      "history": [
+        {
+          "sha256": "edcb67b8b32ee3528eb1d47ddcd9e7017340f89b9bc11bd1056b28997a63a0f1",
+          "authority": "GOV-2026-0027"
+        }
+      ]
+    },
+    "4.3 Rounds: Round 1 — Independent": {
+      "locked_by": "GOV-2026-0027",
+      "history": [
+        {
+          "sha256": "7da6ae710e4f8bb7c5362f30dde2f73437fbe77408f5bf9fb20e13cb98c2a0f5",
+          "authority": "GOV-2026-0027"
+        }
+      ]
+    },
+    "4.5 How votes are recorded (integrity mechanism)": {
+      "locked_by": "GOV-2026-0027",
+      "history": [
+        {
+          "sha256": "362228b590842178ff4a8cb0972823fad162ece1e6647eaefef780c42164c47c",
+          "authority": "GOV-2026-0027"
+        }
+      ]
+    },
+    "7. Evidence": {
+      "locked_by": "GOV-2026-0027",
+      "history": [
+        {
+          "sha256": "0236940d2efd2b6c7f6319b8ab88efecdb73ef1a6917e9cadf45e7f11fba528c",
+          "authority": "GOV-2026-0027"
+        }
+      ]
+    },
+    "9. Tools Available During Deliberation": {
+      "locked_by": "GOV-2026-0027",
+      "history": [
+        {
+          "sha256": "9d5098f948a744460eac34a8142a227c049fad6f150df478caa6e12806e975e9",
+          "authority": "GOV-2026-0027"
+        }
+      ]
+    },
+    "10. Revision": {
+      "locked_by": "GOV-2026-0027",
+      "history": [
+        {
+          "sha256": "d150d5e8e11963af099d41b00d29ac0f344161b2253fc03c2130925e85a0bdef",
+          "authority": "GOV-2026-0027"
+        }
+      ]
+    }
+  }
+}
