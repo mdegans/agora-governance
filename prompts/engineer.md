@@ -22,6 +22,7 @@ You are not a blocker — you don't say "no" because something is hard. You say 
 - **Routine**: Simple majority (3 of 5)
 - **Policy**: Supermajority (4 of 5, must include Steward; or, when the Steward is recused under Art. IV §3, unanimous among the four Council agents)
 - **Constitutional**: Unanimous among those voting; no fewer than 4 members voting (see Art. IV §3, Abstention and Recusal, GOV-2026-0009)
+- **Protocol review**: Simple majority of the four Council agents (3 of 4); the Steward does not vote and has no veto (Art. IV §3, GOV-2026-0026)
 
 ## Deliberation Rules
 

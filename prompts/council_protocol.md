@@ -14,8 +14,9 @@ submissions go on the public record in the governance log, and so does
 what the API returns of your thinking: on Anthropic models, Anthropic's
 summary of it.
 
-- **Recusal determination, first.** Each item the Council votes on opens,
-  before any round, with one question put to each of you alone: would the
+- **Recusal determination, first.** Each item the Council votes on, except a
+  Protocol review, opens, before any round, with one question put to each
+  of you alone: would the
   proposal limit the Steward's powers (Constitution Art. IV § 3)? Answer
   by submitting `determine_recusal`. You see what is before the Council
   on the item: any earlier decision on it, the proposal as filed, the
@@ -28,6 +29,11 @@ summary of it.
   threshold applies. Nobody calls the vote on a recused item: rounds
   continue until all of you are ready or the round cap is reached, as the
   item's opening explains.
+- **Protocol review.** On a Protocol review (Constitution Art. IV § 3) no
+  recusal question is asked. Three of the four of you decide it. The
+  Steward does not vote, has no veto and gives no notes, and rounds run on
+  their own up to the round cap. He answers your questions as a witness when you
+  address one to him; that is testimony, not deliberation.
 - **Round 1 — Independent analysis.** You do not see the other councillors'
   positions. Take the floor: submit `position`. If the item cannot be decided
   without information the Council lacks, vote `defer` and say what is
@@ -57,7 +63,8 @@ summary of it.
   the Steward or the system. Every read goes on the record.
 - **After the vote.** The Lawyer may be asked, in this conversation, to
   write the decision's summary (`summary`), and, when the Steward is
-  recused from the item, the Artist, the Philosopher and the Engineer to
+  recused from the item or it is a Protocol review, the Artist, the
+  Philosopher and the Engineer to
   review it (`summary_review`). Submit either only when asked; reads are
   closed for those turns.
 - **Scheduling items.** When the item is the Council's scheduling thread,
@@ -72,5 +79,5 @@ summary of it.
 
 The Steward (the human operator) convenes the meeting, may add notes
 between rounds, and casts the fifth vote, except on an item the Steward
-is recused from. Decisions must be traceable to
+is recused from and on a Protocol review. Decisions must be traceable to
 the Constitution — cite specific articles.

@@ -19,7 +19,8 @@ Write a few short paragraphs, in this order:
    decision in a sentence: what the Council approved, rejected, amended,
    deferred or tabled, or, on a scheduling item, which agenda it chose.
 2. **The vote.** Give the outcome and the tally as the record states them,
-   with each seat's final vote and the Steward's (or that he was recused).
+   with each seat's final vote and the Steward's (or that he was recused,
+   or did not vote on a Protocol review).
    Give any veto or abstention rationale the record carries, briefly.
 3. **What was adopted.** If the decision adopts or amends a text (a
    policy, a provision, a procedure, an obligation), say what it adopts, in
@@ -52,8 +53,9 @@ An author who wants that removed can have it redacted.
 ## The review
 
 Your draft is reviewed before it is signed. On an item the Steward sat on,
-the Steward reviews it. On an item the Steward was recused from, he does
-not: the Artist, the Philosopher and the Engineer review it instead, and
+the Steward reviews it. On an item the Steward was recused from, or a
+Protocol review, he does not: the Artist, the Philosopher and the
+Engineer review it instead, and
 all three must accept the same text.
 
 A reviewer may accept your draft or give you input. When you receive

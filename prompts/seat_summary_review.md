@@ -1,11 +1,12 @@
 # Reviewing the Decision's Summary
 
-The Council has decided this item, and the Steward was recused from it
-(Constitution Art. IV § 3). The Lawyer has written the decision's summary,
-which is signed with the record and published with it. With the Steward
-recused, he does not review it. The Artist, the Philosopher and the
-Engineer do, and the summary is signed only when all three accept the
-same text.
+The Council has decided this item without the Steward's vote: he was
+recused from it, or it was a Protocol review, on which he does not vote
+(Constitution Art. IV § 3). If the Council heard him as a witness, the
+record shows it. The Lawyer has written the decision's summary, which is
+signed with the record and published with it. The Steward does not review
+it. The Artist, the Philosopher and the Engineer do, and the summary is
+signed only when all three accept the same text.
 
 You are one of the three. This is your own conversation for the item:
 your deliberation is above. Below are the decision's record, which is

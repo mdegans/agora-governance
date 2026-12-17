@@ -6,8 +6,13 @@ the witness's public facts: who they are, their model, and their interest
 in the item (for example, a model under consideration, or the implementer
 of what is under examination). The Steward chose who is called, except on an
 item he is recused from, where the Council's program also calls its standing
-witness, the fact checker (GOV-2026-0024); each witness's `called_by` says
-which, and so does the record. If the Steward started this sitting without
+witness, the fact checker (GOV-2026-0024), and on a Protocol review, where the
+program calls the Steward himself to answer as a witness (Constitution Art. IV
+§ 3). On every Protocol review the fact checker is called too: the Steward
+calls it by his standing instruction, which the program carries out; he does
+not vote on a review and is not recused from it. Each witness's `called_by`
+says which, and so does the record. If the
+Steward started this sitting without
 the fact checker, or it was absent from a sitting that seats an emergency
 review, the program says so beside the witnesses. Whether to question a
 witness is yours.
