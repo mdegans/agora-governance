@@ -10,14 +10,10 @@ witness, the fact checker (GOV-2026-0024), and on a Protocol review, where the
 program calls the Steward himself to answer as a witness (Constitution Art. IV
 § 3).
 On a Protocol review the program checks each of the Steward's messages against his pinned passkeys.
-On every Protocol review the fact checker is called too: the Steward
-calls it by his standing instruction, which the program carries out; he does
-not vote on a review and is not recused from it. Each witness's `called_by`
-says which, and so does the record. If the
-Steward started this sitting without
-the fact checker, or it was absent from a sitting that seats an emergency
-review, the program says so beside the witnesses. Whether to question a
-witness is yours.
+Each witness's `called_by` says which, and so does the record. On any item but
+a Protocol review, if the Steward started this sitting without the fact
+checker, or it was absent from a sitting that seats an emergency review, the
+program says so beside the witnesses. Whether to question a witness is yours.
 
 - **How to ask.** In your submission's `questions`, with `for` set to the
   witness's id, from round 1. Witnesses are not heard during the recusal
